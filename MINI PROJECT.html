@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerConnect - Job Portal</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #17243b;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #14213b;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+}
+
+/* HERO SECTION */
+.hero {
+    background: linear-gradient(120deg, #172640, #536ee0);
+    color: white;
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 19px;
+    margin: 20px 0;
+}
+
+/* SECTION */
+.section {
+    padding: 60px 0;
+}
+
+.section h2 {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* JOB GRID */
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.job-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.job-card:hover {
+    transform: translateY(-6px);
+}
+
+.job-card h4 {
+    color: #3158d5;
+    font-weight: bold;
+}
+
+.job-card p {
+    color: #666;
+}
+
+/* COMPANY CARDS */
+.company-section {
+    background: #e9edfa;
+}
+
+.company-card {
+    padding: 40px 25px;
+    border-radius: 18px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.company-card:hover {
+    transform: scale(1.04);
+}
+
+.company-one {
+    background: linear-gradient(120deg, #3158d5, #7489f0);
+}
+
+.company-two {
+    background: linear-gradient(120deg, #713ec1, #b078e4);
+}
+
+.company-three {
+    background: linear-gradient(120deg, #087f79, #45b9a4);
+}
+
+/* APPLICATION FORM */
+.application-form {
+    max-width: 700px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.application-form label {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.application-form input,
+.application-form textarea {
+    margin-top: 6px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.btn-primary {
+    background: #3158d5;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #213fa8;
+}
+
+/* FOOTER */
+footer {
+    background: #14213b;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .job-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 576px) {
+    .job-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+
+<a class="navbar-brand" href="#">CareerConnect</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarMenu">
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="#home">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#jobs">Jobs</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#companies">Companies</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#apply">Apply</a>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container">
+
+<h1>Find Your Dream Job</h1>
+
+<p>Discover opportunities and build your career with us.</p>
+
+<a href="#jobs" class="btn btn-light btn-lg">
+Explore Jobs
+</a>
+
+</div>
+</section>
+
+<!-- JOB LISTINGS -->
+<section class="section container" id="jobs">
+
+<h2>Available Jobs</h2>
+
+<div class="row mb-4">
+
+<div class="col-md-6 mb-2">
+<input type="text" id="searchInput"
+class="form-control"
+placeholder="Search jobs or companies...">
+</div>
+
+<div class="col-md-6 mb-2">
+<select id="categoryFilter" class="form-select">
+
+<option value="all">All Categories</option>
+<option value="Engineering">Engineering</option>
+<option value="Design">Design</option>
+<option value="Marketing">Marketing</option>
+<option value="Data">Data</option>
+<option value="Finance">Finance</option>
+
+</select>
+</div>
+
+</div>
+
+<p id="jobCount" class="text-secondary"></p>
+
+<div class="job-grid" id="jobList"></div>
+
+</section>
+
+<!-- COMPANIES -->
+<section class="section company-section" id="companies">
+
+<div class="container">
+
+<h2>Top Companies</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="company-card company-one">
+<h3>NovaTech</h3>
+<p>Technology Company</p>
+<p>500+ Employees</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="company-card company-two">
+<h3>PixelWorks</h3>
+<p>Design Company</p>
+<p>200+ Employees</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="company-card company-three">
+<h3>GreenLedger</h3>
+<p>Finance Company</p>
+<p>100+ Employees</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- APPLICATION FORM -->
+<section class="section container" id="apply">
+
+<h2>Job Application Form</h2>
+
+<form id="applicationForm" class="application-form" novalidate>
+
+<div class="mb-3">
+<label for="fullName">Full Name *</label>
+<input type="text" id="fullName"
+class="form-control" required minlength="2">
+</div>
+
+<div class="mb-3">
+<label for="email">Email Address *</label>
+<input type="email" id="email"
+class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label for="role">Job Role *</label>
+<input type="text" id="role"
+class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label for="experience">Experience (Years) *</label>
+<input type="number" id="experience"
+class="form-control" min="0" max="50"
+step="1" required>
+</div>
+
+<div class="mb-3">
+<label for="skills">Skills *</label>
+<input type="text" id="skills"
+class="form-control"
+placeholder="HTML, CSS, JavaScript" required>
+</div>
+
+<div class="mb-3">
+<label for="resume">Resume Link *</label>
+<input type="url" id="resume"
+class="form-control"
+placeholder="https://example.com/resume.pdf"
+required>
+</div>
+
+<div class="mb-3">
+<label for="message">About Yourself</label>
+<textarea id="message" class="form-control"
+rows="4"></textarea>
+</div>
+
+<button type="submit" class="btn btn-primary btn-lg">
+Submit Application
+</button>
+
+<p id="formMessage" class="mt-3"
+aria-live="polite"></p>
+
+</form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 CareerConnect | 26EE011</p>
+<p>Job Portal Website Project</p>
+</footer>
+
+<script>
+
+/* JOB DATA */
+
+const jobs = [
+{
+title: "Frontend Developer",
+company: "NovaTech",
+category: "Engineering",
+location: "Chennai",
+salary: "₹5-8 LPA"
+},
+{
+title: "UI/UX Designer",
+company: "PixelWorks",
+category: "Design",
+location: "Coimbatore",
+salary: "₹4-7 LPA"
+},
+{
+title: "Data Analyst",
+company: "GreenLedger",
+category: "Data",
+location: "Bangalore",
+salary: "₹4-6 LPA"
+},
+{
+title: "Marketing Executive",
+company: "BrightPath",
+category: "Marketing",
+location: "Chennai",
+salary: "₹3-5 LPA"
+},
+{
+title: "Junior Accountant",
+company: "FinEdge",
+category: "Finance",
+location: "Chennai",
+salary: "₹3-5 LPA"
+},
+{
+title: "Backend Developer",
+company: "NovaTech",
+category: "Engineering",
+location: "Remote",
+salary: "₹6-10 LPA"
+}
+];
+
+/* DISPLAY JOBS */
+
+const jobList = document.getElementById("jobList");
+
+function displayJobs(data) {
+
+jobList.innerHTML = "";
+
+if(data.length === 0) {
+jobList.innerHTML =
+"<p>No jobs found.</p>";
+return;
+}
+
+data.forEach(job => {
+
+const card = document.createElement("div");
+card.className = "job-card";
+
+const heading = document.createElement("h4");
+heading.textContent = job.title;
+
+const company = document.createElement("p");
+company.textContent = "Company: " + job.company;
+
+const category = document.createElement("p");
+category.textContent = "Category: " + job.category;
+
+const location = document.createElement("p");
+location.textContent = "Location: " + job.location;
+
+const salary = document.createElement("p");
+salary.textContent = "Salary: " + job.salary;
+
+const button = document.createElement("button");
+button.className = "btn btn-primary";
+button.textContent = "Apply Now";
+
+button.addEventListener("click", () => {
+document.getElementById("role").value = job.title;
+document.getElementById("apply").scrollIntoView({
+behavior: "smooth"
+});
+});
+
+card.append(
+heading, company, category,
+location, salary, button
+);
+
+jobList.appendChild(card);
+
+});
+
+document.getElementById("jobCount").textContent =
+data.length + " jobs available";
+
+}
+
+/* FILTER JOBS */
+
+function filterJobs() {
+
+const category =
+document.getElementById("categoryFilter").value;
+
+const search =
+document.getElementById("searchInput")
+.value.toLowerCase().trim();
+
+const filtered = jobs.filter(job => {
+
+const matchCategory =
+category === "all" || job.category === category;
+
+const matchSearch =
+(job.title + " " + job.company + " " +
+job.location + " " + job.category)
+.toLowerCase().includes(search);
+
+return matchCategory && matchSearch;
+
+});
+
+displayJobs(filtered);
+
+}
+
+document.getElementById("categoryFilter")
+.addEventListener("change", filterJobs);
+
+document.getElementById("searchInput")
+.addEventListener("input", filterJobs);
+
+/* FORM VALIDATION */
+
+document.getElementById("applicationForm")
+.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+const name = document.getElementById("fullName");
+const email = document.getElementById("email");
+const role = document.getElementById("role");
+const experience = document.getElementById("experience");
+const skills = document.getElementById("skills");
+const resume = document.getElementById("resume");
+
+experience.setCustomValidity(
+Number.isInteger(Number(experience.value)) &&
+Number(experience.value) >= 0 &&
+Number(experience.value) <= 50
+? "" : "Enter a whole number from 0 to 50."
+);
+
+skills.setCustomValidity(
+skills.value.split(",").some(s => s.trim())
+? "" : "Enter at least one skill."
+);
+
+let validResume = false;
+
+try {
+const url = new URL(resume.value);
+validResume =
+url.protocol === "https:" || url.protocol === "http:";
+} catch(error) {}
+
+resume.setCustomValidity(
+validResume ? "" : "Enter a valid resume URL."
+);
+
+const form = this;
+
+if(!form.checkValidity()) {
+form.reportValidity();
+return;
+}
+
+/* SAVE APPLICATION */
+
+const application = {
+name: name.value.trim(),
+email: email.value.trim(),
+role: role.value.trim(),
+experience: experience.value,
+skills: skills.value,
+resume: resume.value,
+message: document.getElementById("message").value,
+date: new Date().toISOString()
+};
+
+const applications = JSON.parse(
+localStorage.getItem("applications") || "[]"
+);
+
+applications.push(application);
+
+localStorage.setItem(
+"applications",
+JSON.stringify(applications)
+);
+
+document.getElementById("formMessage").textContent =
+"Application submitted successfully!";
+
+document.getElementById("formMessage").style.color =
+"green";
+
+form.reset();
+
+});
+
+/* ASYNCHRONOUS JOB API */
+
+async function fetchJobs() {
+
+try {
+
+const response = await fetch(
+"https://remoteok.com/api"
+);
+
+if(!response.ok) {
+throw new Error("API unavailable");
+}
+
+const data = await response.json();
+
+const remoteJobs = data.slice(1, 21)
+.filter(job => job.position && job.company)
+.map((job, index) => ({
+
+title: job.position,
+company: job.company,
+category: "Engineering",
+location: job.location || "Remote",
+salary: job.salary || "Not disclosed"
+
+}));
+
+if(remoteJobs.length > 0) {
+jobs.splice(0, jobs.length, ...remoteJobs);
+}
+
+} catch(error) {
+
+console.log("Using sample job listings:", error.message);
+
+}
+
+filterJobs();
+
+}
+
+/* INITIALIZE */
+
+displayJobs(jobs);
+fetchJobs();
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
